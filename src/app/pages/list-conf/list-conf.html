@@ -19,6 +19,9 @@
             <p><strong>Date :</strong> {{ conference.date | date:'dd/MM/yyyy' }}</p>
             <p><strong>Lieu :</strong> {{ conference.place }}</p>
             <p><strong>Places restantes :</strong> {{ placesRestantes }}</p>
+            <a class="mb-3 align-self-start" [routerLink]="['/conference', conference.id]">
+              Voir les détails
+            </a>
             <button type="button" class="btn align-self-start"
               [class.btn-success]="placesRestantes >= 10"
               [class.btn-warning]="placesRestantes > 0 && placesRestantes < 10"
@@ -31,7 +34,7 @@
         </div>
       } @empty {
         <p class="mb-0">
-          {{ conferences().length === 0 ? 'Aucune conférence enregistrée.' : 'Aucune conférence ne correspond à votre recherche.' }}
+          {{ conferences.length === 0 ? 'Aucune conférence enregistrée.' : 'Aucune conférence ne correspond à votre recherche.' }}
         </p>
       }
     </div>

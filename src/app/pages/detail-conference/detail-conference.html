@@ -1,0 +1,11 @@
+<section class="container py-4">
+  @if (conference; as conf) {
+    <h2>{{ conf.title }}</h2>
+    <p>{{ conf.description }}</p>
+    <p>{{ conf.date | date:'dd/MM/yyyy' }} · {{ conf.place }}</p>
+  } @else {
+    <h2>Conférence introuvable</h2>
+  }
+
+  <a routerLink="/list">Retour aux conférences</a>
+</section>
