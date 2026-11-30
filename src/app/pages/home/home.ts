@@ -5,6 +5,7 @@ import { Notifications } from './notifications';
 
 @Component({
   selector: 'app-home',
+  standalone:true,
   imports: [UserProfile, FriendsList, Notifications],
   templateUrl: './home.html',
   styleUrl: './home.css',

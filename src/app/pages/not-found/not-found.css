@@ -1,0 +1,14 @@
+.not-found {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.error-code {
+  margin: 0 0 0.5rem;
+  color: var(--bs-primary-text-emphasis, #084298);
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+}

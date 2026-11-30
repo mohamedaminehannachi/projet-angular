@@ -9,7 +9,7 @@
 
     <div class="row g-3">
       @for (conference of conferencesFiltrees(); track conference.id) {
-        @let placesRestantes = conference.maxParticipants - conference.nbParticipants;
+        @let placesRestantes = conference.nbrMax - conference.nbrReservation;
         <div class="col-md-4">
           <article class="card bg-light h-100 p-3">
             <details class="mb-3">

@@ -1,16 +1,7 @@
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-
-interface Conference {
-  id: number;
-  title: string;
-  description: string;
-  date: string;
-  place: string;
-  maxParticipants: number;
-  nbParticipants: number;
-}
+import { Conference } from '../../models/conference';
 
 @Component({
   selector: 'app-list-conf',
@@ -26,8 +17,8 @@ export class ConferenceList {
       description: 'Présentation des composants et du data binding avec Angular 21.',
       date: '2027-11-15',
       place: 'Tunis',
-      maxParticipants: 50,
-      nbParticipants: 25,
+      nbrMax: 50,
+      nbrReservation: 25,
     },
     {
       id: 2,
@@ -35,8 +26,8 @@ export class ConferenceList {
       description: 'Atelier pratique sur les signals dans Angular.',
       date: '2027-11-30',
       place: 'Ariana',
-      maxParticipants: 30,
-      nbParticipants: 24,
+      nbrMax: 30,
+      nbrReservation: 24,
     },
     {
       id: 3,
@@ -44,8 +35,8 @@ export class ConferenceList {
       description: 'Rencontre autour du développement web.',
       date: '2027-11-20',
       place: 'Sousse',
-      maxParticipants: 20,
-      nbParticipants: 20,
+      nbrMax: 20,
+      nbrReservation: 20,
     },
   ]);
 
@@ -57,8 +48,8 @@ export class ConferenceList {
   inscrire(id: number): void {
     this.conferences.update(conferences =>
       conferences.map(conference =>
-        conference.id === id && conference.nbParticipants < conference.maxParticipants
-          ? { ...conference, nbParticipants: conference.nbParticipants + 1 }
+        conference.id === id && conference.nbrReservation < conference.nbrMax
+          ? { ...conference, nbrReservation: conference.nbrReservation + 1 }
           : conference,
       ),
     );
