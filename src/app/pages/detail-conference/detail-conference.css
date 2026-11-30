@@ -1,0 +1,9 @@
+.conference-detail {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+.conference-info {
+  color: var(--bs-secondary-color);
+}
