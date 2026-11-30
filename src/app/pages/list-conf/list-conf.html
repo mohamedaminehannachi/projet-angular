@@ -1,7 +1,7 @@
 <section id="conferences" class="container py-4">
   <div class="border-start border-success border-3 rounded bg-white p-4">
     <h2 class="h3">Liste des conférences à venir</h2>
-    <p>Cliquez sur le titre d’une conférence pour afficher ses détails.</p>
+    <p>Cliquez sur une conférence pour ouvrir sa fiche.</p>
 
     <label for="recherche-conference" class="form-label">Rechercher par titre</label>
     <input id="recherche-conference" class="form-control mb-3" type="search"
@@ -12,17 +12,16 @@
         @let placesRestantes = conference.nbrMax - conference.nbrReservation;
         <div class="col-md-4">
           <article class="card bg-light h-100 p-3">
-            <details class="mb-3">
-              <summary class="h5 mb-0">{{ conference.title | uppercase }}</summary>
-              <p class="mt-2 mb-0">{{ conference.description }}</p>
-            </details>
+            <h3 class="h5">
+              <a class="stretched-link" [routerLink]="['/conference', conference.id]">
+                {{ conference.title | uppercase }}
+              </a>
+            </h3>
+            <p>{{ conference.description }}</p>
             <p><strong>Date :</strong> {{ conference.date | date:'dd/MM/yyyy' }}</p>
             <p><strong>Lieu :</strong> {{ conference.place }}</p>
             <p><strong>Places restantes :</strong> {{ placesRestantes }}</p>
-            <a class="mb-3 align-self-start" [routerLink]="['/conference', conference.id]">
-              Voir les détails
-            </a>
-            <button type="button" class="btn align-self-start"
+            <button type="button" class="btn align-self-start position-relative z-2 pe-auto"
               [class.btn-success]="placesRestantes >= 10"
               [class.btn-warning]="placesRestantes > 0 && placesRestantes < 10"
               [class.btn-danger]="placesRestantes === 0"
